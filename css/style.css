@@ -185,6 +185,8 @@ h2 { margin-bottom: 15px; font-size: clamp(38px, 4vw, 52px); line-height: 1.08; 
 .parking-map figcaption { margin-top: 9px; color: var(--muted); font-size: 14px; text-align: center; }
 
 .newsletter-section { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: clamp(28px, 6vw, 84px); padding-top: 96px; }
+.newsletter-section .section-heading { max-width: 480px; }
+.nowrap { white-space: nowrap; }
 .newsletter-form label { display: block; margin-bottom: 8px; color: var(--forest); font-weight: 700; }
 .newsletter-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .newsletter-row input { min-width: 0; min-height: 48px; flex: 1 1 240px; padding: 0 14px; border: 1px solid var(--muted); background: var(--white); color: var(--ink); font: inherit; }
