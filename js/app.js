@@ -33,31 +33,8 @@ const setLink = (key, value) => {
 
 const formatTime = (time) => `${time} Uhr`;
 
-const getLuckyNumberSeed = () => {
-  const storageKey = 'warmbronner-flohmarkt-lucky-number-seed';
-  let storedSeed;
-
-  try {
-    storedSeed = window.localStorage.getItem(storageKey);
-  } catch (error) {
-    console.warn('Die Glückszahlen können in diesem Browser nicht gespeichert werden.', error);
-    return window.crypto.getRandomValues(new Uint32Array(1))[0];
-  }
-
-  if (storedSeed && /^[\da-f]{8}$/i.test(storedSeed)) {
-    return Number.parseInt(storedSeed, 16);
-  }
-
-  const seed = window.crypto.getRandomValues(new Uint32Array(1))[0];
-
-  try {
-    window.localStorage.setItem(storageKey, seed.toString(16).padStart(8, '0'));
-  } catch (error) {
-    console.warn('Die Glückszahlen können in diesem Browser nicht gespeichert werden.', error);
-  }
-
-  return seed;
-};
+// Bei jedem Aufruf neu, damit nichts im Browser gespeichert wird (sonst wäre eine Einwilligung nötig, § 25 TDDDG).
+const getLuckyNumberSeed = () => window.crypto.getRandomValues(new Uint32Array(1))[0];
 
 const setLuckyNumbers = () => {
   let state = getLuckyNumberSeed() || 0x6d2b79f5;
@@ -77,43 +54,6 @@ const setLuckyNumbers = () => {
 
 setLuckyNumbers();
 
-const seasonalImages = {
-  spring: {
-    hero: {
-      src: 'assets/generated/outdoor-market-play.png',
-      alt: 'Kinder entdecken Spielsachen an einem Flohmarkt im blühenden Grünen',
-      credit: 'KI generiert'
-    },
-    buyer: {
-      src: 'assets/generated/children-playing-outdoors.png',
-      alt: 'Kinder spielen an einem sonnigen Frühlingstag am Bach',
-      credit: 'KI generiert'
-    },
-    seller: {
-      src: 'assets/generated/market-clothing-stall.png',
-      alt: 'Frühlingsflohmarkt mit Kleidung, Spielsachen und Haushaltswaren',
-      credit: 'KI generiert'
-    }
-  },
-  autumn: {
-    hero: {
-      src: 'assets/generated/outdoor-market-play.png',
-      alt: 'Kinder spielen mit Fahrzeugen zwischen bunten Herbstblättern',
-      credit: 'KI generiert'
-    },
-    buyer: {
-      src: 'assets/generated/children-playing-outdoors.png',
-      alt: 'Kinder in Herbstkleidung spielen mit Spielsachen',
-      credit: 'KI generiert'
-    },
-    seller: {
-      src: 'assets/generated/market-clothing-stall.png',
-      alt: 'Kleidung an einem Flohmarktstand',
-      credit: 'KI generiert'
-    }
-  }
-};
-
 const setSeason = (eventDate) => {
   const month = eventDate.getMonth() + 1;
   const seasonOverride = new URLSearchParams(window.location.search).get('season');
@@ -122,13 +62,7 @@ const setSeason = (eventDate) => {
     : month >= 2 && month <= 6 ? 'spring' : 'autumn';
 
   document.body.dataset.season = season;
-  document.querySelector('meta[name="theme-color"]').content = season === 'spring' ? '#246b4b' : '#4d563e';
-  document.querySelectorAll('[data-season-image]').forEach((image) => {
-    const seasonalImage = seasonalImages[season][image.dataset.seasonImage];
-    image.src = seasonalImage.src;
-    image.alt = seasonalImage.alt;
-    image.parentElement.querySelector('[data-image-credit]').textContent = seasonalImage.credit;
-  });
+  document.querySelector('meta[name="theme-color"]').content = season === 'spring' ? '#1f5f42' : '#3f4833';
 };
 
 fetch('./config.json', { cache: 'no-store' })
