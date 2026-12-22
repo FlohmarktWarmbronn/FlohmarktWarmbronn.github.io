@@ -17,6 +17,13 @@ const parameter = new URLSearchParams(window.location.search);
 const aktion = Object.keys(SEITEN).find((name) => parameter.has(name));
 const kennung = parameter.get(aktion) || '';
 
+// art: '' = normaler Text, sonst farbiger Kasten: laeuft, fertig oder problem
+const melden = (inhalt, art = '') => {
+  text.textContent = inhalt;
+  text.className = art && `meldung meldung-${art}`;
+  if (art) text.scrollIntoView({ block: 'center' });
+};
+
 const anfragen = async (inhalt) => {
   const config = await (await fetch('./config.json', { cache: 'no-store' })).json();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.zentraleUrl)) throw new Error('Adresse fehlt');
@@ -59,8 +66,10 @@ const zeigen = async () => {
 
 formular.addEventListener('submit', async (ereignis) => {
   ereignis.preventDefault();
+  if (knopf.disabled) return;
   knopf.disabled = true;
-  text.textContent = 'Einen Moment bitte, das kann ein paar Sekunden dauern …';
+  knopf.textContent = 'Wird gesendet …';
+  melden('Wird gesendet, bitte einen Moment warten …', 'laeuft');
   try {
     const inhalt = { aktion };
     if (aktion === 'absagen') {
@@ -68,12 +77,13 @@ formular.addEventListener('submit', async (ereignis) => {
       inhalt.tische = auswahl.hidden ? 0 : Number(formular.elements.tische.value);
     }
     const daten = await anfragen(inhalt);
-    text.textContent = daten.text;
+    melden(daten.text, daten.nochmal ? 'problem' : 'fertig');
     formular.hidden = !daten.nochmal;
   } catch (error) {
     // Die Aktion kann trotzdem angekommen sein. Nochmal drücken schadet nicht, dann kommt der aktuelle Stand.
-    text.textContent = `Das hat leider nicht geklappt. Bitte versuch es nochmal. ${HILFE}`;
+    melden(`Das hat leider nicht geklappt. Bitte versuch es nochmal. ${HILFE}`, 'problem');
   }
+  knopf.textContent = SEITEN[aktion].knopf;
   knopf.disabled = false;
 });
 
