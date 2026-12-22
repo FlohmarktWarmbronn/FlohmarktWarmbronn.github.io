@@ -1,7 +1,8 @@
-// Links aus den Mails der Flohmarkt-Zentrale: Tisch absagen, freien Tisch nehmen, von der Warteliste streichen.
+// Links aus den Mails der Flohmarkt-Zentrale: Zusage bestätigen, Tisch absagen, freien Tisch nehmen, von der Warteliste streichen.
 // Es passiert erst etwas beim Klick auf den Knopf, weil manche Mailprogramme Links von selbst aufrufen.
 // Ohne Anmeldedaten (credentials: 'omit'), sonst scheitert Google bei Leuten mit mehreren Google-Konten.
 const SEITEN = {
+  kommen: { titel: 'Zusage bestätigen', text: 'Schön, dass du dabei sein möchtest! Bitte bestätige kurz, dass du zum Flohmarkt kommst.', knopf: 'Ja, ich komme' },
   absagen: { titel: 'Tisch absagen', text: 'Schade, dass du nicht kommen kannst! Nach deiner Absage bekommt jemand von der Warteliste den Tisch.', knopf: 'Verbindlich absagen' },
   nehmen: { titel: 'Freier Tisch', text: 'Möchtest du den freien Tisch? Wer zuerst zusagt, bekommt ihn.', knopf: 'Ja, ich nehme den Tisch' },
   streichen: { titel: 'Warteliste', text: 'Möchtest du keinen Tisch mehr und von der Warteliste gestrichen werden?', knopf: 'Ja, streichen' }
